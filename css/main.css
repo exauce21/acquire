@@ -2776,63 +2776,90 @@ body.menu-open {
   fill: #fff;
 }
 
-.facts {
+.pbrief {
+  margin-top: 24px;
   display: grid;
-  gap: 0;
-  margin-top: 10px;
+  gap: 24px;
+  padding: 10px;
   border-radius: var(--r-xl);
   background: var(--surface);
-  padding: 6px 20px;
+  color: var(--ink);
+  overflow: hidden;
 }
 
 @media (min-width: 900px) {
-  .facts {
-    grid-template-columns: repeat(3, 1fr);
-    padding: 28px 40px;
-    gap: 32px;
+  .pbrief {
+    grid-template-columns: 1.1fr minmax(0, 0.9fr);
+    gap: 40px;
+    align-items: center;
+    padding-left: 44px;
   }
 }
 
-.facts > div {
-  padding: 16px 0;
+.pbrief__body {
+  padding: 18px 14px 22px;
+}
+
+@media (min-width: 900px) {
+  .pbrief__body {
+    padding: 34px 0;
+  }
+}
+
+.pbrief h3 {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+  color: var(--ink);
+}
+
+.pbrief__facts {
+  display: grid;
+  margin: 0 0 28px;
+  border-top: 1px solid var(--line);
+}
+
+.pbrief__facts > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.facts > div:last-child {
-  border-bottom: 0;
-}
-
-@media (min-width: 900px) {
-  .facts > div {
-    padding: 0;
-    border: 0;
+@media (min-width: 640px) {
+  .pbrief__facts > div {
+    grid-template-columns: 11rem 1fr;
+    gap: 20px;
   }
 }
 
-.facts dt {
+.pbrief__facts dt {
   font-family: var(--font-display);
   font-size: 0.8125rem;
-  color: var(--muted);
-  margin-bottom: 6px;
+  color: var(--teal-dark);
 }
 
-.facts dd {
+.pbrief__facts dd {
   margin: 0;
   font-size: 0.9375rem;
+  color: var(--ink-2);
 }
 
-.readmore {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 24px;
-  margin: 24px 0 0;
-  padding-inline: 4px;
+.pbrief .btn {
+  white-space: normal;
 }
 
-.readmore > span {
-  font-family: var(--font-display);
-  font-weight: 500;
+.pbrief__img {
+  aspect-ratio: 1;
+  border-radius: calc(var(--r-xl) - 10px);
+  overflow: hidden;
+}
+
+.pbrief__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .climate {
@@ -3264,6 +3291,10 @@ body.menu-open {
     align-items: center;
     padding-right: 36px;
   }
+}
+
+.climate + .cov--wide {
+  margin-top: 24px;
 }
 
 .cov--wide .cov__img {
