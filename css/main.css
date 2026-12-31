@@ -2778,27 +2778,21 @@ body.menu-open {
 
 .pgallery {
   display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin-top: 10px;
 }
 
-@media (min-width: 768px) {
-  .pgallery {
-    grid-template-columns: 1.4fr 1fr;
-  }
-}
-
 .pgallery__item {
   margin: 0;
-  border-radius: var(--r-xl);
+  border-radius: var(--r-lg);
   overflow: hidden;
   aspect-ratio: 4 / 3;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 639px) {
   .pgallery__item {
-    aspect-ratio: auto;
-    min-height: 360px;
+    border-radius: var(--r-md);
   }
 }
 
